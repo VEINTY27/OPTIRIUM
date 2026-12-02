@@ -1,0 +1,53 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- OPTIRIUM · Fluent Design (Modo Oscuro Profesional) -->
+    <SolidColorBrush x:Key="AppBg" Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="ShellBg" Color="#252525"/>
+    <SolidColorBrush x:Key="CardBg" Color="#2B2B2B"/>
+    <SolidColorBrush x:Key="CardBgAlt" Color="#323232"/>
+    <SolidColorBrush x:Key="CardStroke" Color="#383838"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#E8E8E8"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#A8ADB6"/>
+    <SolidColorBrush x:Key="TextMuted" Color="#767C87"/>
+
+    <!-- Acentos sobrios (estilo Windows 11 nativo, sin neón) -->
+    <SolidColorBrush x:Key="Accent" Color="#0078D4"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#1283DA"/>
+    <SolidColorBrush x:Key="AccentPressed" Color="#0B6AB8"/>
+    <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="#222C36"/>
+    <SolidColorBrush x:Key="AccentText" Color="#58A6E3"/>
+
+    <!-- Tonos funcionales atenuados -->
+    <SolidColorBrush x:Key="Green" Color="#57A85C"/>
+    <SolidColorBrush x:Key="GreenSoft" Color="#202A21"/>
+    <SolidColorBrush x:Key="Violet" Color="#9A7EB8"/>
+    <SolidColorBrush x:Key="VioletSoft" Color="#28222E"/>
+    <SolidColorBrush x:Key="Amber" Color="#C9943B"/>
+    <SolidColorBrush x:Key="AmberSoft" Color="#2C271E"/>
+    <SolidColorBrush x:Key="Danger" Color="#D45D6A"/>
+    <SolidColorBrush x:Key="DangerSoft" Color="#2F2022"/>
+
+    <SolidColorBrush x:Key="ControlFill" Color="#323232"/>
+    <SolidColorBrush x:Key="ControlFillHover" Color="#3B3B3B"/>
+    <SolidColorBrush x:Key="ControlStroke" Color="#424242"/>
+
+    <SolidColorBrush x:Key="ToggleOffTrack" Color="#323232"/>
+    <SolidColorBrush x:Key="ToggleOffStroke" Color="#555555"/>
+    <SolidColorBrush x:Key="ToggleOffThumb" Color="#D0D0D0"/>
+    <SolidColorBrush x:Key="ToggleOnTrack" Color="#0078D4"/>
+    <SolidColorBrush x:Key="ToggleOnThumb" Color="#FFFFFF"/>
+
+    <SolidColorBrush x:Key="TrackBg" Color="#363636"/>
+    <SolidColorBrush x:Key="ScrollThumb" Color="#4E4E4E"/>
+    <SolidColorBrush x:Key="NavSelectedBg" Color="#343434"/>
+    <SolidColorBrush x:Key="NavSelectedFg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="NavIndicator" Color="#0078D4"/>
+    <SolidColorBrush x:Key="InfoBannerBg" Color="#242B32"/>
+
+    <!-- Cabecera limpia y neutral sin degradados saturados -->
+    <LinearGradientBrush x:Key="HeroBg" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#2E3339" Offset="0"/>
+        <GradientStop Color="#282B30" Offset="1"/>
+    </LinearGradientBrush>
+</ResourceDictionary>

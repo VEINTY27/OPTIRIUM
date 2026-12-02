@@ -1,0 +1,27 @@
+# Build & publish outputs (.NET / WPF)
+bin/
+obj/
+publish_final/
+
+# Installers & archives (upload to GitHub Releases instead)
+Instalador/
+*.zip
+*.7z
+*.rar
+*.exe
+*.msi
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+# Logs & temporary files
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

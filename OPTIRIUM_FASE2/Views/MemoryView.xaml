@@ -1,0 +1,253 @@
+<UserControl x:Class="OPTIRIUM_FASE2.Views.MemoryView"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+              Style="{StaticResource PageStyle}">
+    <UserControl.Resources>
+        <Style x:Key="TileBox" TargetType="Border">
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Background" Value="{DynamicResource CardBgAlt}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStroke}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsGrouped}" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource AccentSoft}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentText}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+        <Grid Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <ContentControl Style="{StaticResource BadgeAccent}" HorizontalAlignment="Left" Content="OPTIMIZACIÓN DE MEMORIA" Margin="0,0,0,8"/>
+                <TextBlock Style="{StaticResource TxtDisplay}" Text="Consolidación de Servicios (SvcHost)"/>
+                <TextBlock Style="{StaticResource TxtBody}" HorizontalAlignment="Left" MaxWidth="620" Margin="0,6,0,0"
+                           Text="Agrupa los procesos de servicios de Windows 11 para reducir la memoria RAM ocupada y acelerar la respuesta de tu equipo."/>
+            </StackPanel>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="16,10" VerticalAlignment="Top">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoShield}" FontSize="18" Foreground="{DynamicResource AccentText}"/>
+                    <StackPanel Margin="10,0,0,0">
+                        <TextBlock Text="Reversibilidad Garantizada" FontWeight="SemiBold"/>
+                        <TextBlock Text="Ajuste seguro en HKLM" Style="{StaticResource TxtCaption}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Banner Preventivo de Seguridad (Visible cuando no hay respaldo previo) -->
+        <Border Background="{DynamicResource DangerSoft}" BorderBrush="{DynamicResource Danger}" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,16"
+                Visibility="{Binding IsLockedBySafeGuard, Converter={StaticResource BoolToVis}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Symbol="ShieldError24" FontSize="20" Foreground="{DynamicResource Danger}" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                    <TextBlock Text="BLOQUEO PREVENTIVO (Crea un punto de restauración)" FontWeight="Bold" Foreground="{DynamicResource Danger}" FontSize="12"/>
+                    <TextBlock Text="Debes crear un Punto de Restauración antes de optimizar los servicios de memoria del sistema." Style="{StaticResource TxtCaption}"/>
+                </StackPanel>
+                <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Command="{Binding GoToSafeGuardCommand}" Padding="12,4" MinHeight="30">
+                    <TextBlock Text="Ir a Copia de Seguridad" FontSize="11"/>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Grid Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*"/><ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Margin="0,0,9,0">
+                <Border Style="{StaticResource Card}" Padding="20" Margin="0,0,0,14">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource ToneIcon}" Tag="Accent" Content="{StaticResource IcoChip}" Width="38" Height="38" FontSize="16"/>
+                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="DIAGNÓSTICO DE MEMORIA FÍSICA" Style="{StaticResource TxtOverline}"/>
+                                    <TextBlock Text="{Binding RamTitle}" Style="{StaticResource TxtH2}"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <ContentControl Style="{StaticResource BadgeAccent}" Content="Diagnóstico Activo" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                        </Grid>
+                        <Border Style="{StaticResource CardAlt}" Padding="16">
+                            <StackPanel>
+                                <TextBlock Text="Gestión de Servicios en Segundo Plano (svchost.exe)" Style="{StaticResource TxtH3}" Foreground="{DynamicResource AccentText}"/>
+                                <TextBlock Style="{StaticResource TxtBody}" Margin="0,6,0,0">
+                                    <Run Text="{Binding IntroText, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}"/>
+                                    <Run Text=" Windows 11 separa cada servicio en un proceso individual, aumentando el consumo de memoria en equipos de uso diario."/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Style="{StaticResource TxtCaption}" Text="{Binding RecommendationText}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,0,10,0"/>
+                            <TextBlock Grid.Column="1" Text="{Binding RelieveText}" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource AccentText}" VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="20">
+                    <StackPanel Orientation="Horizontal">
+                        <ContentControl Style="{StaticResource ToneIcon}" Tag="Accent" Content="{StaticResource IcoInfo}" Width="38" Height="38" FontSize="16" VerticalAlignment="Top"/>
+                        <StackPanel Margin="14,0,0,0">
+                            <TextBlock Style="{StaticResource TxtH2}" FontSize="16" Text="¿Cómo funciona la optimización de memoria?"/>
+                            <TextBlock Style="{StaticResource TxtBody}" Margin="0,6,0,10" MaxWidth="520" TextWrapping="Wrap" HorizontalAlignment="Left"
+                                       Text="Windows 11 abre un proceso independiente (svchost.exe) para cada servicio del sistema. En tu equipo, esto genera decenas de procesos que compiten por memoria. OPTIRIUM agrupa los servicios compatibles en procesos compartidos, ahorrando memoria RAM y mejorando la fluidez sin detener ningún servicio esencial."/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoCheckCircle}" FontSize="12" Foreground="{DynamicResource AccentText}"/>
+                                <TextBlock Text="Menos procesos en segundo plano" FontSize="12" FontWeight="Medium" Margin="6,0,18,0" Foreground="{DynamicResource AccentText}"/>
+                                <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoCheckCircle}" FontSize="12" Foreground="{DynamicResource AccentText}"/>
+                                <TextBlock Text="Menor consumo de memoria RAM" FontSize="12" FontWeight="Medium" Margin="6,0,18,0" Foreground="{DynamicResource AccentText}"/>
+                                <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoCheckCircle}" FontSize="12" Foreground="{DynamicResource AccentText}"/>
+                                <TextBlock Text="Plan de energía optimizado" FontSize="12" FontWeight="Medium" Margin="6,0,0,0" Foreground="{DynamicResource AccentText}"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TxtCaption}" Margin="0,8,0,0" Foreground="{DynamicResource TextSecondary}"
+                                       Text="Nota: Los cambios se aplican en el Registro de Windows de forma 100% reversible y toman efecto completo tras reiniciar el sistema."/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20" Margin="9,0,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoDash}" Foreground="{DynamicResource AccentText}"/>
+                        <TextBlock Style="{StaticResource TxtH2}" FontSize="16" Text="Comparativa de Rendimiento" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <Border Style="{StaticResource CardAlt}" Padding="14" Margin="0,0,0,10">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoWarn}" FontSize="12" Foreground="{DynamicResource Danger}"/>
+                                    <TextBlock Text="Configuración Predeterminada de Windows" FontWeight="SemiBold" Margin="6,0,0,0" Foreground="{DynamicResource TextPrimary}"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding BeforeTasks}" Style="{StaticResource TxtCaption}" HorizontalAlignment="Right" Foreground="{DynamicResource TextSecondary}"/>
+                            </Grid>
+                            <TextBlock Style="{StaticResource TxtBody}" Margin="0,6,0,8"
+                                       Text="Servicios divididos en instancias individuales independientes."/>
+                            <ProgressBar Style="{StaticResource MeterLevel}" Value="{Binding BeforePercent, Mode=OneWay}" Height="6"/>
+                            <TextBlock Text="{Binding BeforeText}" Style="{StaticResource TxtCaption}" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardAlt}" Padding="14" Margin="0,0,0,12">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoCheckCircle}" FontSize="12" Foreground="{DynamicResource AccentText}"/>
+                                    <TextBlock Text="Configuración Optimizada Smart SvcHost" FontWeight="SemiBold" Margin="6,0,0,0" Foreground="{DynamicResource AccentText}"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding AfterTasks}" Style="{StaticResource TxtCaption}" HorizontalAlignment="Right" Foreground="{DynamicResource TextSecondary}"/>
+                            </Grid>
+                            <TextBlock Style="{StaticResource TxtBody}" Margin="0,6,0,8"
+                                       Text="Servicios afines consolidados en instancias compartidas."/>
+                            <ProgressBar Style="{StaticResource MeterLevel}" Value="{Binding AfterPercent, Mode=OneWay}" Height="6"/>
+                            <TextBlock Text="{Binding AfterText}" Style="{StaticResource TxtCaption}" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource CardAlt}" Margin="0,0,5,0" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="Ahorro Estimado" Style="{StaticResource TxtCaption}"/>
+                                <TextBlock Text="{Binding FreeText}" Style="{StaticResource TxtH1}" FontSize="20"/>
+                                <TextBlock Text="Proyección tras reinicio" Style="{StaticResource TxtCaption}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource CardAlt}" Margin="5,0,0,0" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="Instancias svchost" Style="{StaticResource TxtCaption}"/>
+                                <TextBlock Text="{Binding TripsText}" Style="{StaticResource TxtH1}" FontSize="20"/>
+                                <TextBlock Text="Consolidación activa" Style="{StaticResource TxtCaption}"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Mapa en vivo -->
+        <Border Style="{StaticResource Card}" Padding="20" Margin="0,0,0,16">
+            <StackPanel>
+                <Grid Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource TxtH1}" FontSize="20" Text="Distribución de Procesos svchost.exe"/>
+                        <TextBlock Style="{StaticResource TxtBody}" Text="Visualización de instancias activas de servicios en el sistema operativo:" Margin="0,3,0,0"/>
+                    </StackPanel>
+                    <ContentControl Style="{StaticResource BadgeAccent}" Content="{Binding StateText}" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                </Grid>
+                <Border Style="{StaticResource CardAlt}" Padding="8">
+                    <ItemsControl ItemsSource="{Binding Tiles}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="12"/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource TileBox}">
+                                    <TextBlock Text="{Binding Label}" FontSize="10" FontWeight="Medium" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TextSecondary}"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="8" Height="8" CornerRadius="2" Background="{DynamicResource CardBgAlt}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="1" VerticalAlignment="Center"/>
+                        <TextBlock Text="Servicios independientes" Style="{StaticResource TxtCaption}" Margin="6,0,16,0" Foreground="{DynamicResource TextSecondary}"/>
+                        <Border Width="8" Height="8" CornerRadius="2" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentText}" BorderThickness="1" VerticalAlignment="Center"/>
+                        <TextBlock Text="Servicios agrupados" Style="{StaticResource TxtCaption}" Margin="6,0,0,0" Foreground="{DynamicResource TextSecondary}"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding StateText}" Style="{StaticResource TxtCaption}" Foreground="{DynamicResource AccentText}" VerticalAlignment="Center"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Padding="18,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ContentControl Style="{StaticResource ToneIcon}" Tag="Accent" Content="{StaticResource IcoSettings}" Width="40" Height="40" FontSize="17"/>
+                <StackPanel Grid.Column="1" Margin="14,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding StatusTitle}" Style="{StaticResource TxtOverline}"/>
+                    <TextBlock Text="{Binding StatusHeadline}" Style="{StaticResource TxtH3}" FontSize="16"/>
+                    <TextBlock Style="{StaticResource TxtCaption}" Text="Configuración adaptada a la memoria RAM de tu equipo" Foreground="{DynamicResource TextSecondary}"/>
+                </StackPanel>
+                <Button Grid.Column="2" Style="{StaticResource SecondaryButton}" Command="{Binding RevertCommand}" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoHistory}" FontSize="12"/>
+                        <TextBlock Text="Restaurar Fábrica" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="3" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyCommand}" MinHeight="42" Padding="24,0" FontSize="13" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoPlay}" FontSize="12"/>
+                        <TextBlock Text="Optimizar Memoria Ahora" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>

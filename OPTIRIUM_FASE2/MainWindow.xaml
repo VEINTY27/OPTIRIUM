@@ -1,0 +1,130 @@
+<ui:FluentWindow x:Class="OPTIRIUM_FASE2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:vm="clr-namespace:OPTIRIUM_FASE2.ViewModels"
+        xmlns:views="clr-namespace:OPTIRIUM_FASE2.Views"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="OPTIRIUM - Optimizador Seguro de PC"
+        Width="1140" Height="700" MinWidth="960" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBg}"
+        Foreground="{DynamicResource TextPrimary}"
+        FontFamily="{StaticResource BodyFont}" FontSize="13"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <ui:FluentWindow.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BackupViewModel}"><views:BackupView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AiPauseViewModel}"><views:AiPauseView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GamingPerformanceViewModel}"><views:GamingPerformanceView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CustomizationViewModel}"><views:CustomizationView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CleanerViewModel}"><views:CleanerView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MemoryViewModel}"><views:MemoryView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}"><views:SettingsView/></DataTemplate>
+    </ui:FluentWindow.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Barra de título ===== -->
+        <Grid Grid.Row="0" Background="{DynamicResource AppBg}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <StackPanel Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                <Border Width="20" Height="20" CornerRadius="4" Background="{DynamicResource Accent}">
+                    <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoDash}" FontSize="11"
+                               Foreground="{DynamicResource OnAccent}" HorizontalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="OPTIRIUM — Optimización de Sistema MS Windows 11" Margin="10,0,0,0" FontSize="12" FontWeight="Medium"
+                           VerticalAlignment="Center" Foreground="{DynamicResource TextPrimary}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <Border Background="{DynamicResource AccentSoft}" CornerRadius="4" Padding="8,4" Margin="0,0,14,0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Shield24" FontSize="13" Foreground="{DynamicResource AccentText}"/>
+                        <TextBlock Text="Protección del sistema" FontSize="11" FontWeight="Medium" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource AccentText}"/>
+                    </StackPanel>
+                </Border>
+                <Button Style="{StaticResource CaptionButton}" Click="Minimize_Click">
+                    <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoMin}" FontSize="10"/>
+                </Button>
+                <Button Style="{StaticResource CaptionButton}" Click="Maximize_Click">
+                    <TextBlock x:Name="MaxGlyph" Style="{StaticResource Icon}" Text="{StaticResource IcoMax}" FontSize="10"/>
+                </Button>
+                <Button Style="{StaticResource CloseButton}" Click="Close_Click">
+                    <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoClose}" FontSize="10"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- ===== Cuerpo ===== -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Navegación -->
+            <Border Grid.Column="0" Background="{DynamicResource ShellBg}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="0,0,1,0">
+                <Grid Margin="12,10,12,14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Background="{DynamicResource CardBgAlt}" CornerRadius="6" Padding="10,6" Margin="0,0,0,10">
+                        <TextBlock Text="HERRAMIENTAS" Style="{StaticResource TxtOverline}" FontSize="10"/>
+                    </Border>
+                    <ListBox Grid.Row="1" Style="{StaticResource NavList}" ItemsSource="{Binding NavItems}" SelectedItem="{Binding SelectedNav, Mode=TwoWay}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="{Binding Icon}" Width="22" FontSize="14"/>
+                                    <TextBlock Text="{Binding Title}" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12.5"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Border Grid.Row="3" Style="{StaticResource CardAlt}" Padding="14,12">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="SISTEMA DETECTADO" Style="{StaticResource TxtOverline}" FontSize="10"/>
+                                <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoMonitor}" HorizontalAlignment="Right"
+                                           Foreground="{DynamicResource TextMuted}" FontSize="13"/>
+                            </Grid>
+                            <TextBlock Text="{Binding S.HardwareText}" FontWeight="SemiBold" Margin="0,4,0,0" FontSize="12.5"/>
+                            <TextBlock Text="MS Windows 11 (64 bits)" Style="{StaticResource TxtCaption}" Margin="0,2,0,0"/>
+                            <Border Margin="0,8,0,0" Padding="0,6,0,0" BorderBrush="{DynamicResource CardStroke}" BorderThickness="0,1,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="6" Height="6" Fill="{DynamicResource Green}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="{Binding S.ProcessMemoryText}" Style="{StaticResource TxtCaption}" FontSize="10" Foreground="{DynamicResource TextMuted}"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Página actual -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ContentControl Content="{Binding CurrentPage}" Margin="32,22,32,32" MaxWidth="1180" HorizontalAlignment="Stretch"
+                                IsTabStop="False"/>
+            </ScrollViewer>
+
+            <!-- Aviso emergente -->
+            <Border Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,24"
+                    Background="{DynamicResource Accent}" CornerRadius="10" Padding="18,11"
+                    Visibility="{Binding S.ToastVisible, Converter={StaticResource BoolToVis}}">
+                <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.35"/></Border.Effect>
+                <TextBlock Text="{Binding S.ToastText}" Foreground="{DynamicResource OnAccent}" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="560"/>
+            </Border>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

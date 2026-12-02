@@ -1,0 +1,290 @@
+<UserControl x:Class="OPTIRIUM_FASE2.Views.DashboardView"
+              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:ctl="clr-namespace:OPTIRIUM_FASE2.Controls"
+              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+              Style="{StaticResource PageStyle}">
+    <StackPanel>
+        <!-- Encabezado -->
+        <Grid Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoMonitor}" FontSize="13" Foreground="{DynamicResource AccentText}"/>
+                    <TextBlock Style="{StaticResource TxtOverline}" Text="ESTADO GENERAL" Margin="8,0,0,0"/>
+                </StackPanel>
+                <TextBlock Style="{StaticResource TxtDisplay}" Text="Panel de Rendimiento y Recursos"/>
+                <TextBlock Style="{StaticResource TxtBody}" HorizontalAlignment="Left" MaxWidth="640" Margin="0,6,0,0"
+                           Text="Monitoreo en tiempo real de memoria RAM, procesos en ejecución y optimizaciones recomendadas para tu equipo."/>
+            </StackPanel>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="14,10" VerticalAlignment="Top">
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="34" Height="34" CornerRadius="8" Background="{DynamicResource AccentSoft}">
+                        <ui:SymbolIcon Symbol="CheckmarkCircle24" FontSize="18" Foreground="{DynamicResource AccentText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding ProtectionTitle}" Style="{StaticResource TxtOverline}"/>
+                        <TextBlock Text="{Binding ProtectionText}" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Diagnóstico -->
+        <Border Style="{StaticResource Card}" Background="{DynamicResource HeroBg}" Padding="26" Margin="0,0,0,24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Grid Width="180" Height="180">
+                        <ctl:CircularGauge Style="{StaticResource Gauge}" Value="{Binding S.UsedPercent}" Thickness="10"/>
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="MEMORIA EN USO" Style="{StaticResource TxtCaption}" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                            <TextBlock Style="{StaticResource TxtNumber}" FontSize="40" HorizontalAlignment="Center">
+                                <Run Text="{Binding S.UsedPercent, Mode=OneWay}"/><Run Text="%"/>
+                            </TextBlock>
+                            <TextBlock Text="{Binding S.UsedText}" Foreground="{DynamicResource AccentText}" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                       Typography.NumeralAlignment="Tabular"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border Background="{DynamicResource CardBgAlt}" CornerRadius="6" Padding="12,5" Margin="0,12,0,0" HorizontalAlignment="Center"
+                            BorderBrush="{DynamicResource CardStroke}" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentText}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding S.StatusText}" Style="{StaticResource TxtCaption}" Margin="8,0,0,0"
+                                       Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoBolt}" FontSize="12" Foreground="{DynamicResource AccentText}"/>
+                        <TextBlock Style="{StaticResource TxtOverline}" Text="DIAGNÓSTICO EN VIVO" Margin="6,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource TxtH1}" FontSize="24">
+                        <Run Text="{Binding HeroPrefix, Mode=OneWay}"/><Run Text="{Binding HeroHighlight1, Mode=OneWay}" Foreground="{DynamicResource AccentText}"/><Run Text="{Binding HeroMiddle, Mode=OneWay}"/><Run Text="{Binding HeroHighlight2, Mode=OneWay}" Foreground="{DynamicResource AccentText}"/><Run Text="{Binding HeroSuffix, Mode=OneWay}"/>
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource TxtBody}" Text="{Binding HeroBody}" Margin="0,8,0,16"/>
+
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource CardAlt}" Margin="0,0,8,0" Padding="12">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource ToneIcon}" Tag="Accent" Content="{StaticResource IcoBolt}" Width="32" Height="32" FontSize="13"/>
+                                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Chip1Value}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Servicios SvcHost" Style="{StaticResource TxtCaption}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource CardAlt}" Margin="4,0,4,0" Padding="12">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource ToneIcon}" Tag="Violet" Content="{StaticResource IcoMoon}" Width="32" Height="32" FontSize="13"/>
+                                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Chip2Value}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Asistentes y Telemetría" Style="{StaticResource TxtCaption}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource CardAlt}" Margin="8,0,0,0" Padding="12">
+                            <StackPanel Orientation="Horizontal">
+                                <ContentControl Style="{StaticResource ToneIcon}" Tag="Green" Content="{StaticResource IcoBroom}" Width="32" Height="32" FontSize="13"/>
+                                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Chip3Value}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Archivos Temporales" Style="{StaticResource TxtCaption}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource PrimaryButton}" Command="{Binding StartGuidedCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoPlay}" FontSize="12"/>
+                                <TextBlock Text="Iniciar Secuencia de Optimización" Margin="10,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource SecondaryButton}" Command="{Binding RescanCommand}" Margin="12,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoRefresh}" FontSize="12"/>
+                                <TextBlock Text="{Binding RescanText}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Recursos del sistema -->
+        <Grid Margin="0,0,0,12">
+            <TextBlock Style="{StaticResource TxtH1}" Text="Distribución de Recursos del Sistema" FontSize="20"/>
+            <TextBlock Text="Métricas en tiempo real" Style="{StaticResource TxtCaption}" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                       Foreground="{DynamicResource AccentText}" FontWeight="SemiBold"/>
+        </Grid>
+        <Grid Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <ContentControl Style="{StaticResource ToneIcon}" Tag="Accent" Content="{StaticResource IcoChip}" HorizontalAlignment="Left"/>
+                        <ContentControl Style="{StaticResource BadgeAccent}" Content="{Binding S.UsedText}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <TextBlock Style="{StaticResource TxtH2}" FontSize="16" Text="Memoria RAM Física"/>
+                    <TextBlock Style="{StaticResource TxtCaption}" Text="{Binding S.FreeText}" Margin="0,2,0,10"/>
+                    <ProgressBar Style="{StaticResource MeterLevel}" Minimum="0" Maximum="100" Value="{Binding RamPercent, Mode=OneWay}" Height="6"/>
+                    <TextBlock Style="{StaticResource TxtBody}" Margin="0,12,0,12"
+                               Text="La memoria RAM almacena los procesos e instrucciones activas. Un uso elevado reduce el margen de respuesta multitarea en equipos de 4 a 8 GB."/>
+                    <Border Style="{StaticResource CardAlt}" Padding="12,8">
+                        <Grid>
+                            <TextBlock Text="Gestión de Memoria" Style="{StaticResource TxtCaption}" Foreground="{DynamicResource AccentText}"/>
+                            <TextBlock Text="{Binding RamAction}" FontWeight="SemiBold" HorizontalAlignment="Right" FontSize="12"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="4,0,4,0">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <ContentControl Style="{StaticResource ToneIcon}" Tag="Violet" Content="{StaticResource IcoLayers}" HorizontalAlignment="Left"/>
+                        <ContentControl Style="{StaticResource BadgeViolet}" Content="{Binding ProcessText}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <TextBlock Style="{StaticResource TxtH2}" FontSize="16" Text="Procesos en Ejecución"/>
+                    <TextBlock Style="{StaticResource TxtCaption}" Text="Instancias y servicios de Windows" Margin="0,2,0,10"/>
+                    <Grid Height="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Background="{DynamicResource Violet}" CornerRadius="2" Margin="0,0,3,0"/>
+                        <Border Grid.Column="1" Background="{DynamicResource AccentText}" CornerRadius="2" Margin="0,0,3,0"/>
+                        <Border Grid.Column="2" Background="{DynamicResource TrackBg}" CornerRadius="2"/>
+                    </Grid>
+                    <TextBlock Style="{StaticResource TxtBody}" Margin="0,12,0,12" Text="{Binding ProcessBody}"/>
+                    <Border Style="{StaticResource CardAlt}" Padding="12,8">
+                        <Grid>
+                            <TextBlock Text="Servicios Windows" Style="{StaticResource TxtCaption}" Foreground="{DynamicResource Violet}"/>
+                            <TextBlock Text="Agrupamiento Inteligente" FontWeight="SemiBold" HorizontalAlignment="Right" FontSize="12"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}" Margin="8,0,0,0">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <ContentControl Style="{StaticResource ToneIcon}" Tag="Accent" Content="{StaticResource IcoMoon}" HorizontalAlignment="Left"/>
+                        <ContentControl Style="{StaticResource BadgeAccent}" Content="{Binding AiBadge}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <TextBlock Style="{StaticResource TxtH2}" FontSize="16" Text="Servicios de IA y Telemetría"/>
+                    <TextBlock Style="{StaticResource TxtCaption}" Text="Copilot, Recall, widgets y telemetría" Margin="0,2,0,10"/>
+                    <ProgressBar Style="{StaticResource MeterAccent}" Value="{Binding AiBarPercent, Mode=OneWay}"/>
+                    <TextBlock Style="{StaticResource TxtBody}" Margin="0,12,0,12"
+                               Text="Copilot, Recall y la telemetría DiagTrack ejecutan tareas periódicas en segundo plano que pueden inhabilitarse de manera totalmente segura."/>
+                    <Border Style="{StaticResource CardAlt}" Padding="12,8">
+                        <Grid>
+                            <TextBlock Text="Servicios en Fondo" Style="{StaticResource TxtCaption}" Foreground="{DynamicResource AccentText}"/>
+                            <TextBlock Text="{Binding AiAction}" FontWeight="SemiBold" HorizontalAlignment="Right" FontSize="12"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Ruta guiada -->
+        <Border Style="{StaticResource Card}" Padding="22" Margin="0,0,0,18">
+            <StackPanel>
+                <Grid Margin="0,0,0,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoArrow}" FontSize="12" Foreground="{DynamicResource AccentText}"/>
+                            <TextBlock Style="{StaticResource TxtOverline}" Text="PASOS RECOMENDADOS" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource TxtH1}" Text="Optimización del Sistema en 4 Pasos" FontSize="22"/>
+                        <TextBlock Style="{StaticResource TxtBody}" Text="Ejecución estructurada y segura. Cada cambio puede restaurarse a su estado de fábrica en cualquier momento." Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <Border Background="{DynamicResource CardBgAlt}" CornerRadius="6" Padding="12,5" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            BorderBrush="{DynamicResource CardStroke}" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Progreso:" Style="{StaticResource TxtCaption}"/>
+                            <TextBlock Text="{Binding StepsProgress}" Margin="8,0,0,0" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <ItemsControl ItemsSource="{Binding Steps}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardAlt}" Padding="14,12" Margin="0,0,0,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border x:Name="NumBox" Width="36" Height="36" CornerRadius="6" Background="{DynamicResource ControlFill}" VerticalAlignment="Center">
+                                        <Grid>
+                                            <TextBlock x:Name="NumText" Text="{Binding Number}" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{DynamicResource TextSecondary}"/>
+                                            <TextBlock x:Name="CheckText" Style="{StaticResource Icon}" Text="{StaticResource IcoCheck}" HorizontalAlignment="Center"
+                                                       Foreground="{DynamicResource OnAccent}" Visibility="Collapsed"/>
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="14,0,14,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Overline}" Style="{StaticResource TxtOverline}"/>
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource TxtH3}" Margin="0,2,0,2"/>
+                                        <TextBlock Text="{Binding Description}" Style="{StaticResource TxtBody}" MaxWidth="640" HorizontalAlignment="Left"/>
+                                    </StackPanel>
+                                    <Button x:Name="StepButton" Grid.Column="2" Style="{StaticResource SecondaryButton}" Content="{Binding ButtonText}"
+                                            Command="{Binding Command}" CommandParameter="{Binding PageKey}" MinWidth="140" VerticalAlignment="Center"/>
+                                    <ContentControl x:Name="DoneBadge" Grid.Column="2" Style="{StaticResource BadgeGreen}" Content="✓ Completado" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                    <Setter TargetName="NumBox" Property="Background" Value="{DynamicResource Accent}"/>
+                                    <Setter TargetName="NumText" Property="Foreground" Value="{DynamicResource OnAccent}"/>
+                                    <Setter TargetName="StepButton" Property="Style" Value="{StaticResource PrimaryButton}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsDone}" Value="True">
+                                    <Setter TargetName="NumBox" Property="Background" Value="{DynamicResource Accent}"/>
+                                    <Setter TargetName="NumText" Property="Visibility" Value="Collapsed"/>
+                                    <Setter TargetName="CheckText" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="StepButton" Property="Visibility" Value="Collapsed"/>
+                                    <Setter TargetName="DoneBadge" Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <!-- Compromiso de seguridad -->
+        <Border Style="{StaticResource Card}" Padding="18,14">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <ContentControl Style="{StaticResource ToneIcon}" Tag="Accent" Content="{StaticResource IcoShield}" Width="40" Height="40" FontSize="18"/>
+                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource TxtOverline}" Text="PROTECCIÓN DE ARCHIVOS PERSONALES"/>
+                        <TextBlock Text="Garantía de seguridad: Ningún archivo o carpeta de usuario (C:\Users) es modificado o eliminado durante la optimización." FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="760" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IcoLock}" FontSize="13" Foreground="{DynamicResource AccentText}"/>
+                    <TextBlock Text="Modo Seguro Activo" FontSize="12" FontWeight="SemiBold" Margin="6,0,0,0" Foreground="{DynamicResource AccentText}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>
