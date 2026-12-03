@@ -48,7 +48,7 @@ namespace OPTIRIUM_FASE2.Services.M4_GamingPerformance
 
     /// <summary>
     /// Módulo M4 - Optimización de Rendimiento, CPU, GPU, Red y Videojuegos.
-    /// Incorpora las mejores técnicas de Winhance y WinScript para reducir latencia,
+    /// Implementa ajustes de registro y energía del sistema para reducir latencia,
     /// eliminar stuttering de GPU (MPO Fix), desbloquear energía y optimizar la red.
     /// </summary>
     public class GamingPerformanceService
@@ -806,7 +806,6 @@ namespace OPTIRIUM_FASE2.Services.M4_GamingPerformance
 
         /// <summary>
         /// Mide la latencia de ida y vuelta (RTT en ms) vía TCP en el puerto 53 hacia los principales servidores DNS neutros y de alta velocidad.
-        /// Inspirado en el benchmark de latencia de APBOptimizer (WinUtil).
         /// </summary>
         public async Task<List<DnsBenchmarkResult>> BenchmarkDnsProvidersAsync(int timeoutMs = 1500)
         {

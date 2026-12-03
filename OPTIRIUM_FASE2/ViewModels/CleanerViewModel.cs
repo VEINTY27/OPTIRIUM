@@ -136,7 +136,7 @@ namespace OPTIRIUM_FASE2.ViewModels
                     browserItem.SizeMb = Math.Max(50, browserMb);
                 }
 
-                // Detectar catálogo completo de paquetes instalados por ID canónico (incluye paquetes de bibib.json)
+                // Detectar catálogo completo de paquetes instalados por ID canónico
                 var cat = await S.Optimizer.Debloater.GetCatalogAsync();
                 foreach (var c in cat)
                 {

@@ -410,7 +410,7 @@ exit 0
         }
 
         /// <summary>
-        /// Ejecuta la comprobación del almacén de componentes DISM (dism.exe /Online /Cleanup-Image /CheckHealth) (WinUtil dism).
+        /// Ejecuta la comprobación del almacén de componentes DISM (dism.exe /Online /Cleanup-Image /CheckHealth).
         /// </summary>
         public async Task<SystemIntegrityResult> RunDismIntegrityCheckAsync(IProgress<int> progress = null)
         {

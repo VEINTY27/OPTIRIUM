@@ -647,7 +647,7 @@ namespace OPTIRIUM_FASE2.Services.M2_Debloater
         }
 
         /// <summary>
-        /// Vacía la Papelera de Reciclaje de Windows de forma segura (WinUtil / bibib.json).
+        /// Vacía la Papelera de Reciclaje de Windows de forma segura.
         /// </summary>
         public async Task<bool> EmptyRecycleBinAsync()
         {

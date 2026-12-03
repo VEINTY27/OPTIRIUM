@@ -479,7 +479,7 @@ namespace OPTIRIUM_FASE2.Services.M1_IAPurge
 
         /// <summary>
         /// Desactiva el intercambio de actualizaciones P2P en segundo plano (Delivery Optimization / DoSvc),
-        /// forzando descarga exclusiva por HTTP desde Microsoft sin subir datos a otros equipos (WinUtil / Winhance).
+        /// forzando descarga exclusiva por HTTP desde Microsoft sin subir datos a otros equipos.
         /// </summary>
         public async Task<bool> SetDeliveryOptimizationDisabledAsync(bool disable)
         {
@@ -513,7 +513,7 @@ namespace OPTIRIUM_FASE2.Services.M1_IAPurge
 
         /// <summary>
         /// Optimiza servicios de fondo prescindibles (Mapas offline, Fax, Registro Remoto, diagsvc)
-        /// pasándolos a inicio Manual o Deshabilitado (WinUtil / Scripts de usuario).
+        /// pasándolos a inicio Manual o Deshabilitado.
         /// </summary>
         public async Task<bool> SetBackgroundServicesOptimizedAsync(bool disable)
         {
@@ -604,7 +604,7 @@ namespace OPTIRIUM_FASE2.Services.M1_IAPurge
         }
 
         /// <summary>
-        /// Desactiva o restaura la búsqueda web de Bing y Cortana en el menú Inicio (WinUtil wsearchtelemetry).
+        /// Desactiva o restaura la búsqueda web de Bing y Cortana en el menú Inicio.
         /// Evita el envío de pulsaciones de teclado a los servidores de Microsoft al buscar programas locales.
         /// </summary>
         public async Task<bool> SetBingSearchTelemetryDisabledAsync(bool disable)
@@ -646,7 +646,7 @@ namespace OPTIRIUM_FASE2.Services.M1_IAPurge
         }
 
         /// <summary>
-        /// Desactiva o restaura el identificador de publicidad de Windows (WinUtil targetads).
+        /// Desactiva o restaura el identificador de publicidad de Windows.
         /// </summary>
         public async Task<bool> SetTargetAdsDisabledAsync(bool disable)
         {
@@ -677,7 +677,7 @@ namespace OPTIRIUM_FASE2.Services.M1_IAPurge
         }
 
         /// <summary>
-        /// Desactiva o restaura la subida y sincronización de historial de actividades a la nube (WinUtil activityfeed / cloudsync).
+        /// Desactiva o restaura la subida y sincronización de historial de actividades a la nube.
         /// </summary>
         public async Task<bool> SetActivityHistoryDisabledAsync(bool disable)
         {
@@ -711,7 +711,7 @@ namespace OPTIRIUM_FASE2.Services.M1_IAPurge
         }
 
         /// <summary>
-        /// Desactiva las solicitudes invasivas de comentarios y feedback de Windows (WinUtil wfeedback).
+        /// Desactiva las solicitudes invasivas de comentarios y feedback de Windows.
         /// </summary>
         public async Task<bool> SetFeedbackNagDisabledAsync(bool disable)
         {
@@ -742,7 +742,7 @@ namespace OPTIRIUM_FASE2.Services.M1_IAPurge
         }
 
         /// <summary>
-        /// Desactiva o restaura la asistencia y telemetría de IA en Bloc de Notas (WinUtil notepadrewrite).
+        /// Desactiva o restaura la asistencia y telemetría de IA en Bloc de Notas.
         /// </summary>
         public async Task<bool> SetNotepadAiDisabledAsync(bool disable)
         {
@@ -1127,7 +1127,6 @@ namespace OPTIRIUM_FASE2.Services.M1_IAPurge
         /// <summary>
         /// Desactiva el controlador UCPD (UserChoice Protection Driver) y su tarea asociada para permitir
         /// que el usuario cambie el navegador predeterminado y manejadores sin bloqueos forzados de Windows 11.
-        /// Inspirado en la función de desbloqueo de APBOptimizer (WinUtil).
         /// </summary>
         public async Task<bool> SetUcpdDisabledAsync(bool disable)
         {

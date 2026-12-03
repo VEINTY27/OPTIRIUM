@@ -483,7 +483,7 @@ namespace OPTIRIUM_FASE2.Services.M3_SmartSvcHost
         }
 
         /// <summary>
-        /// Habilita o deshabilita la opción nativa de Windows 11 'Finalizar tarea' en el clic derecho de la barra de tareas (WinUtil endtask).
+        /// Habilita o deshabilita la opción nativa de Windows 11 'Finalizar tarea' en el clic derecho de la barra de tareas.
         /// </summary>
         public async Task<bool> SetTaskbarEndTaskEnabledAsync(bool enable)
         {
@@ -505,7 +505,7 @@ namespace OPTIRIUM_FASE2.Services.M3_SmartSvcHost
         }
 
         /// <summary>
-        /// Muestra u oculta las extensiones de archivos para mayor seguridad contra archivos maliciosos camuflados (WinUtil filextensions).
+        /// Muestra u oculta las extensiones de archivos para mayor seguridad contra archivos maliciosos camuflados.
         /// </summary>
         public async Task<bool> SetShowFileExtensionsAsync(bool show)
         {
@@ -527,7 +527,7 @@ namespace OPTIRIUM_FASE2.Services.M3_SmartSvcHost
         }
 
         /// <summary>
-        /// Reduce el retardo de apertura de menús en Windows (WinUtil mousedelay).
+        /// Reduce el retardo de apertura de menús en Windows.
         /// </summary>
         public async Task<bool> SetMenuDelayOptimizedAsync(bool optimize)
         {
@@ -575,7 +575,7 @@ namespace OPTIRIUM_FASE2.Services.M3_SmartSvcHost
         }
 
         /// <summary>
-        /// Activa el menú contextual clásico de Windows 10 en Windows 11 (WinUtil classiccontext) o restaura el nuevo.
+        /// Activa el menú contextual clásico de Windows 10 en Windows 11 o restaura el nuevo.
         /// </summary>
         public async Task<bool> SetClassicContextMenuEnabledAsync(bool enable)
         {
