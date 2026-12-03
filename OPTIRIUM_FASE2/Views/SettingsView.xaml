@@ -426,7 +426,7 @@
                     <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="OPTIRIUM" Style="{StaticResource TxtH3}"/>
-                            <ContentControl Style="{StaticResource BadgeAccent}" Content="Versión 2.1" Margin="8,0,0,0"/>
+                            <ContentControl Style="{StaticResource BadgeAccent}" Content="Versión 2.1.1" Margin="8,0,0,0"/>
                         </StackPanel>
                         <TextBlock Style="{StaticResource TxtCaption}" Text="Herramienta de optimización segura para Windows 11 en equipos de 4 GB y 8 GB de RAM" Margin="0,2,0,0"
                                    Foreground="{DynamicResource TextSecondary}"/>

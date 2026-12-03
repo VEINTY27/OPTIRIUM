@@ -18,7 +18,7 @@ namespace OPTIRIUM_FASE2.Services
     public sealed class AppSession : ViewModelBase
     {
         public static readonly AppSession Instance = new AppSession();
-        public const string AppVersion = "2.1.0";
+        public const string AppVersion = "2.1.1";
 
         public const int AiPotentialMb = 950;
 

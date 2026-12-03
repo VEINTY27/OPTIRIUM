@@ -1,11 +1,11 @@
 ﻿; ==============================================================================
 ; OPTIRIUM - Script de Instalación Oficial Inno Setup
 ; Optimización Modular, Segura y Reversible para Windows 11
-; Versión: 2.1.0 (Fase 2)
+; Versión: 2.1.1 (Fase 2)
 ; ==============================================================================
 
 #define MyAppName "OPTIRIUM"
-#define MyAppVersion "2.1.0"
+#define MyAppVersion "2.1.1"
 #define MyAppPublisher "OPTIRIUM Team"
 #define MyAppExeName "OPTIRIUM.exe"
 #define MyAppAssocName MyAppName + " File"
@@ -26,7 +26,7 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir={#SourcePath}\..\Instalador
-OutputBaseFilename=OPTIRIUM_Setup_v2.1
+OutputBaseFilename=OPTIRIUM_Setup_v2.1.1
 SetupIconFile={#SourcePath}\app_icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/ultra64
